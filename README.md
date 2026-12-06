@@ -1,65 +1,35 @@
-# bKash App UI Clone — Profile & Menu
+# bKash UI Demo — Flutter
 
-Flutter assignment project. Implements the **Menu** and **Profile** screens
-from the reference design, using **Provider** for state management, plus a
-minimal Home/Splash flow so the app is runnable end-to-end.
+A Flutter UI demonstration inspired by the bKash mobile application. The repository is structured with constants, providers, screens, and reusable widgets.
 
-## What's implemented
+## Technology
+- Flutter and Dart
+- Provider
+- Material UI
 
-- `SplashScreen` → `HomeScreen` (top bar, quick-action grid)
-- `MenuScreen` — bKash Menu (Home, Statements, Limit, Customer Service,
-  bKash Map, Information Update, Discover bKash, Refer bKash App, Log out),
-  opened from the Home screen's top-right icon
-- `ProfileScreen` — full profile page (name/number edit, One-Tap Transaction,
-  bKash NFC, Saved cards, Linked Apps, Touch/Face ID, Select Theme,
-  Notification Management, Update bKash Number, Others), opened by tapping
-  the avatar on the Home screen
+## Project Structure
+- `lib/constants/` — shared constants
+- `lib/providers/` — state-management providers
+- `lib/screens/` — application screens
+- `lib/widgets/` — reusable interface components
+- `lib/main.dart` — application entry point
 
-## State management (Provider)
-
-- `UserProvider` — name, phone, and every feature toggle on the Profile screen
-- `ThemeProvider` — light/dark/system theme, driven by "Select Theme"
-- `MenuProvider` — selected menu item + language toggle on the Menu screen
-
-All three are registered once in `main.dart` via `MultiProvider` and consumed
-in the screens with `context.watch<T>()` / `context.read<T>()`.
-
-## How to open and run in Android Studio
-
-1. **Unzip** this project anywhere on your computer.
-2. Open a terminal **inside the unzipped `bkash_app` folder** and run:
-   ```
-   flutter create .
-   ```
-   This is important — it regenerates the `android/` (and `ios/`) platform
-   files to exactly match the Flutter SDK version installed on your machine
-   (Gradle wrapper jar, `local.properties`, etc.), without touching any of
-   the Dart code in `lib/`.
-3. Then run:
-   ```
-   flutter pub get
-   ```
-4. Open **Android Studio** → `Open` → select the `bkash_app` folder.
-5. Let Gradle sync finish, pick a device/emulator, and press **Run ▶**.
-
-If you don't have the Flutter SDK / `flutter` command set up yet, install it
-first from https://docs.flutter.dev/get-started/install, then follow the
-steps above.
-
-## Project structure
-
+## Getting Started
+```bash
+git clone https://github.com/nurul-00/Bkash_app_Demo.git
+cd Bkash_app_Demo
+flutter pub get
+flutter run
 ```
-lib/
-  constants/app_colors.dart
-  providers/
-    user_provider.dart
-    theme_provider.dart
-    menu_provider.dart
-  screens/
-    splash_screen.dart
-    home_screen.dart
-    menu_screen.dart
-    profile_screen.dart
-  widgets/settings_tile.dart
-  main.dart
+
+## Important Disclaimer
+This is an independent educational UI demo. It is not an official bKash application and is not affiliated with or endorsed by bKash. It must not collect real payment credentials, PINs, OTPs, or financial information, and it does not process real transactions.
+
+## Quality Checks
+```bash
+flutter analyze
+flutter test
 ```
+
+## Status
+Use sample data only. No license is currently specified.
